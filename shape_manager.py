@@ -19,7 +19,9 @@ class ShapeManager:
         self.save_to_json()
 
     def get_all_shapes(self):
-        pass
+        for shape in self.shapes:
+            for _property, value in shape:
+                print(f"{_property}: {value}")
 
     def update_shape(self, shape_id, new_data):
         pass
