@@ -7,7 +7,16 @@ class ShapeManager:
         self.load_from_json()
 
     def create_shape(self, shape):
-        pass
+        dct = {}
+        if self.shapes:
+            dct["id"] = int(self.shapes[-1]["id"]) + 1
+        else:
+            dct["id"] = 0
+        dct["type"] = shape
+        for _property, value in self.__dict__.items():
+            dct[_property] = value
+        self.shapes.append(dct)
+        self.save_to_json()
 
     def get_all_shapes(self):
         pass
