@@ -3,7 +3,8 @@ from shape import Shape
 
 
 class Hexagon(Shape):
-    def __init__(self, side):
+    def __init__(self, shape_id, shape_type, side):
+        super().__init__(shape_id, shape_type)
         self.side = side
 
     def get_area(self):
@@ -14,3 +15,6 @@ class Hexagon(Shape):
 
     def __repr__(self):
         return f"side - {self.side}"
+
+    def to_dict(self):
+        return {"id": self.shape_id, "type": self.shape_type, "side": self.side}

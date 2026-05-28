@@ -15,3 +15,6 @@ class Square(Shape):
 
     def __repr__(self):
         return f"width - {self.width}. height - {self.height}"
+
+    def to_dict(self):
+        return {"id": self.shape_id, "type": self.shape_type, "width": self.width, "height": self.height}
