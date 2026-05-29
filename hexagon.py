@@ -14,7 +14,7 @@ class Hexagon(Shape):
         return 6 * self.side
 
     def __repr__(self):
-        return f"side - {self.side}, area - {round(self.get_area(),2)}, perimeter - {round(self.get_perimeter(),2)}"
+        return f"[{self.shape_id}] {self.__class__.__name__}: side - {self.side}, area - {round(self.get_area(),2)}, perimeter - {round(self.get_perimeter(),2)}"
 
     def to_dict(self):
         return {"id": self.shape_id, "type": self.shape_type, "side": self.side}

@@ -17,7 +17,7 @@ class Traingle(Shape):
         return self.side_a + self.side_b + self.side_c
 
     def __repr__(self):
-        return f"base - {self.base}, height - {self.height}. side_a - {self.side_a}. side_b - {self.side_b}. side_c - {self.side_c}. , area - {round(self.get_area(),2)}, perimeter - {round(self.get_perimeter(),2)}"
+        return f"[{self.shape_id}] {self.__class__.__name__}: base - {self.base}, height - {self.height}. side_a - {self.side_a}. side_b - {self.side_b}. side_c - {self.side_c}. , area - {round(self.get_area(),2)}, perimeter - {round(self.get_perimeter(),2)}"
 
     def to_dict(self):
-        return {"id": self.shape_id, "type": self.shape_type, "base": self.base, "side_a": self.side_a, "side_b": self.side_b, "side_c": self.side_c}
+        return {"id": self.shape_id, "type": self.shape_type, "base": self.base, "height": self.height, "side_a": self.side_a, "side_b": self.side_b, "side_c": self.side_c}
