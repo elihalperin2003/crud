@@ -16,29 +16,34 @@ class ShapeManager:
         new_shape = shape(_id, _type, *properties)
         self.shapes.append(new_shape)
         self.save_to_json()
+        print("The shape created successfull")
 
     def get_all_shapes(self):
         print("\nList: ")
         for shape in self.shapes:
-            for _property, value in shape.__dict__.items():
-                print(f"{_property}: {value}")
-            print()
+            print(shape)
 
     def update_shape(self, shape_id, shape, *new_data):
         for sh in self.shapes:
             if int(sh.shape_id) == shape_id:
                 _properties = [shape_id, shape.__name__, *new_data]
                 ind = self.shapes.index(sh)
-                new = self.dct_shapes[sh.shape_type](*_properties)
+                new = shape(*_properties)
                 self.shapes[ind] = new
+                print(f"The ID {shape_id} changed successfully")
                 break
+        else:
+            print(f"The ID {shape_id} is not exists")
         self.save_to_json()
 
     def delete_shape(self, shape_id):
         for shape in self.shapes:
             if int(shape.shape_id) == shape_id:
                 self.shapes.remove(shape)
+                print(f"The ID {shape_id} deleted successfully")
                 break
+        else:
+            print(f"The ID {shape_id} is not exists")
         self.save_to_json()
 
     def save_to_json(self):
