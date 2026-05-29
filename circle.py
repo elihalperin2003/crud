@@ -14,7 +14,7 @@ class Circle(Shape):
         return self.radius * 2 * math.pi
 
     def __repr__(self):
-        return f"radius - {self.radius}"
+        return f"[{self.shape_id}] {self.__class__.__name__}: radius - {self.radius}, area - {round(self.get_area(),2)}, perimeter - {round(self.get_perimeter(),2)}"
 
     def to_dict(self):
         return {"id": self.shape_id, "type": self.shape_type, "radius": self.radius}
